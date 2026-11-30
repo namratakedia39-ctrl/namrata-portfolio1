@@ -67,6 +67,20 @@
   .leg{font-size:8.3pt;color:#5b6676;margin-top:1.5mm}
 </style>
 </head>
+  <script>
+document.querySelectorAll('.photo img').forEach(function(img){
+  var f = img.getAttribute('src').split('/').pop();   // e.g. photo1.jpg
+  var tries = [f + '.jpeg', f, f.replace(/\.[^.]+$/, '') + '.jpeg'];
+  var i = 0;
+  img.style.display = '';
+  img.onerror = function(){
+    i++;
+    if (i < tries.length) { img.src = tries[i]; }
+    else { img.style.display = 'none'; }
+  };
+  img.src = tries[0];
+});
+</script>
 <body>
 
 <!-- ============ PAGE 1 : COVER ============ -->
