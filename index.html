@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Namrata Kedia – Professional Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @page { size: A4; margin: 0; }
+  :root{--navy:#14274e;--teal:#1f8a8a;--gold:#d9a441;--soft:#f4f7fa;--ink:#2b2f38;--line:#dde3ea;}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-family:"Segoe UI",Calibri,Arial,sans-serif;color:var(--ink);background:#cfd6de;line-height:1.45;font-size:10.5pt;counter-reset:pg}
+  .page{width:210mm;height:297mm;margin:10mm auto;background:#fff;position:relative;overflow:hidden;
+        padding:22mm 17mm 14mm;page-break-after:always;break-after:page;counter-increment:pg}
+  @media print{ body{background:#fff} .page{margin:0} }
+  .hdr{position:absolute;top:0;left:0;right:0;height:13mm;background:var(--navy);color:#fff;display:flex;
+       justify-content:space-between;align-items:center;padding:0 17mm;font-size:8.5pt;letter-spacing:.12em}
+  .hdr b{color:var(--gold)}
+  .hdr .pn::after{content:counter(pg)}
+  h1{font-size:26pt;color:var(--navy);line-height:1.15}
+  h2{font-size:17pt;color:var(--navy);margin-bottom:2mm;line-height:1.2}
+  h2 .no{color:var(--gold);margin-right:6px}
+  h3{font-size:11.5pt;color:var(--teal);margin:4mm 0 1.5mm}
+  p{margin-bottom:2.5mm;text-align:justify}
+  .sub{font-size:9pt;color:#5b6676;margin-bottom:3mm}
+  .rule{width:22mm;height:1.2mm;background:var(--gold);margin:0 0 4mm}
+  ul{margin:0 0 2.5mm 5mm} li{margin-bottom:1.2mm}
+  table{width:100%;border-collapse:collapse;margin:1.5mm 0 3mm;font-size:9.5pt}
+  th{background:var(--navy);color:#fff;text-align:left;padding:1.8mm 2.8mm;font-weight:600}
+  td{padding:1.8mm 2.8mm;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:var(--soft)}
+  .grid{display:grid;gap:3.5mm}
+  .g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--soft);border-left:1.2mm solid var(--teal);padding:3.2mm;border-radius:2mm}
+  .card h4{color:var(--navy);font-size:10.5pt;margin-bottom:1mm}
+  .card p{font-size:9.3pt;margin:0;text-align:left}
+  .num{display:inline-block;background:var(--gold);color:#fff;font-weight:700;border-radius:50%;width:7mm;height:7mm;line-height:7mm;text-align:center;margin-bottom:1.5mm;font-size:9pt}
+  .stat{background:var(--navy);color:#fff;border-radius:2mm;padding:5mm 3mm;text-align:center}
+  .stat b{display:block;font-size:20pt;color:var(--gold)} .stat span{font-size:9pt}
+  .kpi{background:var(--soft);border-top:1.2mm solid var(--gold);padding:2.5mm 2mm;text-align:center;border-radius:2mm}
+  .kpi b{display:block;font-size:16pt;color:var(--navy);line-height:1.2}
+  .kpi span{display:block;font-size:7.8pt;color:#5b6676;line-height:1.3}
+  .quote{border:1px solid var(--line);border-top:1.2mm solid var(--gold);border-radius:2mm;padding:3mm;background:#fff}
+  .quote p{font-style:italic;font-size:9pt;text-align:left;margin-bottom:1.5mm}
+  .quote .who{font-style:normal;font-weight:700;color:var(--navy);font-size:9pt}
+  .quote .meta{font-size:8pt;color:#6b7686}
+  .stars{color:var(--gold);letter-spacing:2px;font-size:9pt}
+  .photo{position:relative;background:var(--soft);border:1px dashed #b9c4d0;border-radius:2mm;overflow:hidden;display:flex;
+         align-items:center;justify-content:center;color:#8a95a5;font-size:9pt}
+  .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cap{font-size:8.5pt;color:#6b7686;margin:1mm 0 2mm}
+  .box{background:var(--navy);color:#fff;border-radius:2mm;padding:5mm}
+  .box a{color:var(--gold);text-decoration:none}
+  .tag{display:inline-block;background:var(--gold);color:#fff;border-radius:10mm;padding:.5mm 3mm;font-size:8.5pt;margin-bottom:2mm}
+  .center{text-align:center}
+  .note{font-size:8pt;color:#6b7686;border-top:1px solid var(--line);padding-top:1.5mm;margin-top:2mm;text-align:left}
+  /* charts */
+  .chart{border:1px solid var(--line);border-radius:2mm;padding:3mm 4mm;margin-bottom:3mm}
+  .chart .ct{font-size:9.5pt;font-weight:700;color:var(--navy);margin-bottom:1.5mm}
+  .bar{display:flex;align-items:center;gap:3mm;margin:1.5mm 0;font-size:9pt}
+  .bar .l{width:46mm;flex:none}
+  .bar .t{flex:1;background:#e6ebf1;border-radius:1mm;height:6mm;overflow:hidden}
+  .bar .f{height:100%;background:var(--teal);color:#fff;font-size:8.5pt;font-weight:700;display:flex;align-items:center;justify-content:flex-end;padding-right:2mm;white-space:nowrap}
+  .f.gold{background:var(--gold)} .f.navy{background:var(--navy)} .f.grey{background:#9aa6b5}
+  .big .t{height:10mm} .big .f{font-size:10pt}
+  .stack{display:flex;height:9mm;border-radius:1mm;overflow:hidden;font-size:8.5pt;color:#fff;font-weight:700}
+  .stack div{display:flex;align-items:center;justify-content:center}
+  .leg{font-size:8.3pt;color:#5b6676;margin-top:1.5mm}
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 : COVER ============ -->
+<section class="page" style="padding-top:18mm;background:linear-gradient(180deg,#14274e 0%,#14274e 55%,#fff 55%)">
+  <div style="color:#fff;margin-top:22mm">
+    <div style="letter-spacing:.35em;font-size:10pt;color:var(--gold)">PROFESSIONAL PORTFOLIO</div>
+    <h1 style="color:#fff;font-size:44pt;margin:6mm 0 3mm">NAMRATA<br>KEDIA</h1>
+    <div style="width:30mm;height:1.5mm;background:var(--gold);margin-bottom:5mm"></div>
+    <div style="font-size:15pt">Teacher Development Facilitator | Trainer</div>
+    <div style="font-size:11pt;opacity:.8;margin-top:2mm">Akola, Maharashtra</div>
+  </div>
+  <div class="grid g4" style="margin-top:42mm">
+    <div class="stat"><b>5+</b><span>Years in education</span></div>
+    <div class="stat"><b>9+</b><span>Training sessions conducted</span></div>
+    <div class="stat"><b>400+</b><span>People impacted</span></div>
+    <div class="stat"><b style="font-size:13pt;padding:2mm 0">1% Better Educator</b><span>Teacher &amp; student (UG) development initiative</span></div>
+  </div>
+  <div style="margin-top:20mm;font-size:11pt;line-height:2">
+    <b>Email:</b> 1percentbettereducator@gmail.com<br>
+    <b>Phone:</b> 9022520611<br>
+    <b>LinkedIn:</b> linkedin.com/in/-namrata-kedia<br>
+    <b>Instagram:</b> @1percent_better_educator
+  </div>
+</section>
+
+<!-- ============ PAGE 2 : PROFILE + IMPACT AT A GLANCE ============ -->
+<section class="page">
+  <div class="hdr"><span><b>NAMRATA KEDIA</b> | TEACHER DEVELOPMENT &amp; TRAINING</span><span class="pn"></span></div>
+  <h2><span class="no">01</span>Professional Profile</h2><div class="rule"></div>
+
+  <div class="grid g3" style="margin-bottom:3mm">
+    <div class="card"><h4>DESIGN</h4><p>Design practical, relevant learning experiences for teachers and students.</p></div>
+    <div class="card"><h4>FACILITATE</h4><p>Interact with and involve participants through activities, discussion and guided practice.</p></div>
+    <div class="card"><h4>STRENGTHEN</h4><p>Strengthen confidence, communication and classroom practice for lasting growth.</p></div>
+  </div>
+
+  <h3>Professional Focus</h3>
+  <ul>
+    <li>Teacher development and training for school educators</li>
+    <li>Effective lesson planning, student engagement and classroom practice</li>
+    <li>Teacher communication and professional effectiveness</li>
+    <li>Helping undergraduate students understand self-discovery and use AI for careers</li>
+    <li>Using technology and AI tools responsibly in teaching and learning</li>
+  </ul>
+
+  <h3>About Me</h3>
+  <p>I am an educator and trainer from Akola, Maharashtra, with more than five years of experience in education, working across primary classes, higher classes and teacher development. My work is built on one belief: small, consistent improvements create lasting change.</p>
+  <p>Through my initiative <b>1% Better Educator</b>, I conduct development sessions for teachers and for undergraduate students. With UG students, I focus on self-discovery and on using AI for careers. I received Certificates of Appreciation from Smt. Radhadevi Goenka College for Women, Akola, for the sessions conducted there. To date I have conducted 9+ training sessions and impacted 400+ people.</p>
+
+  <h3>Impact at a Glance</h3>
+  <div class="grid g4">
+    <div class="kpi"><b>+2.60</b><span>average rise in self-reported confidence (5.47 → 8.07 out of 10)</span></div>
+    <div class="kpi"><b>+47.6%</b><span>relative increase in confidence rating (n = 15 students)</span></div>
+    <div class="kpi"><b>66.7%</b><span>of students rated confidence higher after AAKAR</span></div>
+    <div class="kpi"><b>0%</b><span>of students reported lower confidence</span></div>
+    <div class="kpi"><b>8.40/10</b><span>trainer rating from students (n = 15)</span></div>
+    <div class="kpi"><b>83.3%</b><span>would recommend the communication session (n = 12)</span></div>
+    <div class="kpi"><b>4.38/5</b><span>teacher workshop rating (n = 8 teachers)</span></div>
+    <div class="kpi"><b>100%</b><span>teachers rated trainer Excellent / Very Good, and reported higher lesson-planning confidence (n = 8)</span></div>
+  </div>
+  <p class="note">All figures come from participant feedback forms and are self-reported. Details, sample sizes and limits are on the case-study pages.</p>
+</section>
+
+<!-- ============ PAGE 3 : EDUCATION + RECOGNITION ============ -->
+<section class="page">
+  <div class="hdr"><span><b>NAMRATA KEDIA</b> | TEACHER DEVELOPMENT &amp; TRAINING</span><span class="pn"></span></div>
+  <h2><span class="no">02</span>Education, Awards &amp; Certificates</h2><div class="rule"></div>
+
+  <h3 style="margin-top:0">Academic Qualifications</h3>
+  <table>
+    <tr><th>Qualification</th><th>Institution</th><th>Result / Highlight</th></tr>
+    <tr><td>M.Com (Computer Management)</td><td>Sant Gadge Baba Amravati University</td><td>Completed, 2026</td></tr>
+    <tr><td>B.Com</td><td>Sant Gadge Baba Amravati University</td><td>Topper of the Department in IT (final year)</td></tr>
+    <tr><td>Class XII</td><td>Smt. Radhadevi Goenka College for Women, Akola</td><td>90% – Topper of the Department in Accounts</td></tr>
+  </table>
+
+  <h3>Recognition &amp; Certificates</h3>
+  <table>
+    <tr><th>Recognition</th><th>Issued by</th><th>Date</th></tr>
+    <tr><td>Kids' Favourite Teacher Award</td><td>Vidyanchal The School, Akot</td><td>2022</td></tr>
+    <tr><td>Most Hardworking Teacher Award</td><td>Narayana e-Techno School, Akola</td><td>2025</td></tr>
+    <tr><td>Certificates of Appreciation</td><td>Smt. Radhadevi Goenka College for Women, Akola</td><td>27 September 2026</td></tr>
+    <tr><td>Certificate of Completion – Advanced Skills for the Practical Trainer (minimum 80% score)</td><td>Train-The-Trainer Academy by Velsoft</td><td>7 August 2026</td></tr>
+  </table>
+
+  <div class="photo" style="height:105mm;margin-top:3mm">Certificate image (certificate.jpg)
+    <img src="photos/certificate.jpg" alt="Velsoft Certificate of Completion" onerror="this.style.display='none'">
+  </div>
+  <p class="cap center">Certificate of Completion – Advanced Skills for the Practical Trainer, Velsoft, 7 August 2026</p>
+</section>
+
+<!-- ============ PAGE 4 : EXPERIENCE + SPECIALISATIONS ============ -->
+<section class="page">
+  <div class="hdr"><span><b>NAMRATA KEDIA</b> | TEACHER DEVELOPMENT &amp; TRAINING</span><span class="pn"></span></div>
+  <h2><span class="no">03</span>Professional Experience</h2><div class="rule"></div>
+  <table>
+    <tr><th style="width:26%">Period</th><th>Organisation</th><th>Role</th></tr>
+    <tr><td>2021 – 2023</td><td>Vidyanchal The School, Akot</td><td>Primary Teacher</td></tr>
+    <tr><td>2023 – 2026</td><td>Narayana e-Techno School, Akola</td><td>eKIDZ Teacher</td></tr>
+    <tr><td>2026 – Present</td><td>Dnyanoday Education Forum</td><td>Higher Classes (9th &amp; 10th)</td></tr>
+  </table>
+  <ul>
+    <li>5+ years of classroom experience from primary to higher classes</li>
+    <li>9+ training sessions conducted for teachers and undergraduate students; 400+ people impacted</li>
+    <li>Learned all management work under the guidance of the Vice Principal at Narayana e-Techno School, Akola</li>
+    <li>Recognised by students and institutions through teaching awards and certificates of appreciation</li>
+  </ul>
+
+  <h2 style="margin-top:6mm"><span class="no">04</span>Training Specialisations</h2><div class="rule"></div>
+  <div class="grid" style="gap:3mm">
+    <div class="card"><span class="num">01</span> <b style="color:var(--navy)">Effective Lesson Planning</b><p>Structuring lessons with clear objectives, flow and learner-focused activities.</p></div>
+    <div class="card"><span class="num">02</span> <b style="color:var(--navy)">Student Engagement &amp; Active Learning</b><p>Methods that keep learners involved, curious and participating.</p></div>
+    <div class="card"><span class="num">03</span> <b style="color:var(--navy)">Teacher Communication</b><p>Voice, clarity, body language and confident expression in the classroom.</p></div>
+    <div class="card"><span class="num">04</span> <b style="color:var(--navy)">Classroom Practice</b><p>Practical routines and strategies teachers can apply the very next day.</p></div>
+    <div class="card"><span class="num">05</span> <b style="color:var(--navy)">Professional Effectiveness</b><p>Growth habits, reflection and technology use for sustained improvement.</p></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 5 : 1% BETTER EDUCATOR + FACILITATION ============ -->
+<section class="page">
+  <div class="hdr"><span><b>NAMRATA KEDIA</b> | TEACHER DEVELOPMENT &amp; TRAINING</span><span class="pn"></span></div>
+  <h2><span class="no">05</span>1% Better Educator</h2><div class="rule"></div>
+  <p>1% Better Educator is a teacher and student (UG) development initiative, built on the idea that improving just 1% every day in how we teach, communicate and learn creates lasting change.</p>
+  <div class="box center" style="margin:3mm 0">
+    <div style="font-size:8.5pt;letter-spacing:.2em;color:var(--gold)">MISSION</div>
+    <div style="font-size:17pt;font-weight:700">Make 1% Better Everyone</div>
+  </div>
+  <table>
+    <tr><th>Session</th><th>Audience</th><th>Programme</th></tr>
+    <tr><td>Student Development Session</td><td>Undergraduate students</td><td>AAKAR 1.0 – Design Your Real Self</td></tr>
+    <tr><td>Teacher Development Session</td><td>School teachers</td><td>Teacher AAKAR 1.0 – Design Your Real Teaching Self</td></tr>
+  </table>
+
+  <h3>How I Facilitate Learning</h3>
+  <div class="grid g3" style="gap:2.5mm">
+    <div class="card"><span class="num">01</span><h4>Understand the Audience</h4><p>Learn needs, level and goals before designing the session.</p></div>
+    <div class="card"><span class="num">02</span><h4>Engage and Interact</h4><p>Involve participants through interactive activities, discussions, collaborative tasks and guided participation to create an engaging learning experience.</p></div>
+    <div class="card"><span class="num">03</span><h4>Build Understanding</h4><p>Explain key ideas clearly with relatable examples and real situations.</p></div>
+    <div class="card"><span class="num">04</span><h4>Practise with Guidance</h4><p>Time to try, receive feedback and refine skills.</p></div>
+    <div class="card"><span class="num">05</span><h4>Reflect and Apply</h4><p>Connect learning to own context and plan next steps.</p></div>
+    <div class="card"><span class="num">06</span><h4>Evaluate and Follow Up</h4><p>Measure learning and check how it is applied afterwards.</p></div>
+  </div>
+
+  <h3>Evaluation Framework</h3>
+  <table>
+    <tr><th style="width:30%">Stage</th><th>Purpose</th></tr>
+    <tr><td>Pre-assessment</td><td>Understand participants' starting point, needs and expectations</td></tr>
+    <tr><td>Post-assessment</td><td>Measure what participants have learned</td></tr>
+    <tr><td>Feedback form</td><td>Capture participant experience and trainer effectiveness</td></tr>
+    <tr><td>Follow-up reflection</td><td>Check how learning is being applied after the session</td></tr>
+  </table>
+</section>
+
+<!-- ============ PAGE 6 : STUDENT PROGRAMME ============ -->
+<section class="page">
+  <div class="hdr"><span><b>NAMRATA KEDIA</b> | TEACHER DEVELOPMENT &amp; TRAINING</span><span class="pn"></span></div>
+  <span class="tag">STUDENT DEVELOPMENT SESSION</span>
+  <h2>AAKAR 1.0 – Design Your Real Self</h2><div class="rule"></div>
+  <div class="grid g2">
+    <div class="card"><span class="num">1</span><h4>Self-Awareness &amp; Limiting Beliefs</h4><p>Understand strengths and values, and identify the beliefs that hold you back.</p></div>
+    <div class="card"><span class="num">2</span><h4>Confident Expression, Listening, Goal Setting &amp; Resilience</h4><p>Speak with clarity, listen actively, set meaningful goals and bounce back from setbacks.</p></div>
+    <div class="card"><span class="num">3</span><h4>Lead with Technology – AI &amp; Digital Tools</h4><p>Use AI and digital tools responsibly to explore careers, build skills and work smarter.</p></div>
+    <div class="card"><span class="num">4</span><h4>Action Planning &amp; Manifesto</h4><p>Turn insights into a personal manifesto and a clear, practical action plan.</p></div>
+  </div>
+
+  <h3>Key Outcomes</h3>
+  <ul>
+    <li>Confident speaking</li><li>Assertive communication</li><li>90-day goal and action plan</li><li>Overcoming limiting beliefs</li>
+  </ul>
+
+  <h3>Programme Highlights</h3>
+  <ul>
+    <li>Designed for undergraduate students</li>
+    <li>Interactive and participant-centred</li>
+    <li>Combines self-discovery with practical use of AI for careers</li>
+  </ul>
+
+  <h3>Sessions Conducted</h3>
+  <table>
+    <tr><th>Institution</th><th>Details</th></tr>
+    <tr><td>Smt. Radhadevi Goenka College for Women, Akola</td><td>AAKAR 1.0 and communication sessions; Certificates of Appreciation received (27 September 2026)</td></tr>
+    <tr><td>Smt. Laxmibai Radhakisan Toshniwal College of Commerce, Akola</td><td>“Personality Development and Communication Skill” – 7 October 2026</td></tr>
+  </table>
+</section>
+
+<!-- ============ PAGE 7 : TEACHER PROGRAMME ============ -->
+<section class="page">
+  <div class="hdr"><span><b>NAMRATA KEDIA</b> | TEACHER DEVELOPMENT &amp; TRAINING</span><span class="pn"></span></div>
+  <span class="tag">TEACHER DEVELOPMENT SESSION</span>
+  <h2>Teacher AAKAR 1.0 – Design Your Real Teaching Self</h2><div class="rule"></div>
+  <p>A teacher development programme that helps educators strengthen their identity, communication and teaching practice, aligned with NEP and supported by modern tools.</p>
+
+  <h3>Focus Areas</h3>
+  <p><b>Teacher Identity | Communication Skills | NEP-Based Pedagogy | AI Tools Training</b></p>
+
+  <h3>Four Pillars</h3>
+  <table>
+    <tr><th style="width:28%">Pillar</th><th>What it covers</th></tr>
+    <tr><td>Know Yourself</td><td>Teaching identity, strengths, values and mindset</td></tr>
+    <tr><td>Express Yourself</td><td>Voice, body language and confident classroom communication</td></tr>
+    <tr><td>Teach Differently</td><td>NEP-based, activity-driven and learner-centred pedagogy</td></tr>
+    <tr><td>Lead with Technology</td><td>Practical AI and digital tools for planning and teaching</td></tr>
+  </table>
+
+  <h3>Before → After</h3>
+  <table>
+    <tr><th>Before</th><th>After</th></tr>
+    <tr><td>Teaching by routine</td><td>Purposeful, learner-centred teaching</td></tr>
+    <tr><td>Hesitant classroom communication</td><td>Clear, confident expression</td></tr>
+    <tr><td>Limited use of technology</td><td>Comfortable use of AI tools in lessons</td></tr>
+  </table>
+
+  <h3>Sessions Conducted</h3>
+  <ul><li>Kids Castle, Akola</li><li>Dnyandarpan English School, Akola (19–28 November 2026)</li></ul>
+</section>
+
+<!-- ============ PAGE 8 : CASE STUDY 01 (STUDENTS) – P1 ============ -->
+<section class="page">
+  <div class="hdr"><span><b>NAMRATA KEDIA</b> | TEACHER DEVELOPMENT &amp; TRAINING</span><span class="pn"></span></div>
+  <span class="tag">CASE STUDY 01 · STUDENT DEVELOPMENT</span>
+  <h2>AAKAR 1.0 – Confidence Development in Numbers</h2>
+  <p class="sub">Smt. Radhadevi Goenka College for Women, Akola · Evaluation period: 29 August – 1 September 2026 · 15 student feedback submissions</p>
+
+  <div class="grid g3" style="margin-bottom:3mm">
+    <div class="kpi"><b>5.47 → 8.07</b><span>average confidence before → after (out of 10)</span></div>
+    <div class="kpi"><b>+2.60 points</b><span>average increase in self-reported confidence</span></div>
+    <div class="kpi"><b>+47.6%</b><span>relative increase over the starting average</span></div>
+  </div>
+
+  <div class="chart">
+    <div class="ct">Self-reported public-speaking confidence – before vs after (average, out of 10)</div>
+    <div class="bar big"><div class="l">Before AAKAR</div><div class="t"><div class="f grey" style="width:54.7%">5.47</div></div></div>
+    <div class="bar big"><div class="l">After AAKAR</div><div class="t"><div class="f" style="width:80.7%">8.07</div></div></div>
+  </div>
+
+  <div class="chart">
+    <div class="ct">How individual confidence ratings changed (15 paired submissions)</div>
+    <div class="stack">
+      <div style="width:66.7%;background:var(--teal)">66.7% increased (10)</div>
+      <div style="width:33.3%;background:#9aa6b5">33.3% unchanged (5)</div>
+    </div>
+    <div class="leg">0% decreased (0 students). Every submission showed an improvement or no change. Five students already rated themselves highly before the workshop, so “unchanged” does not mean no benefit.</div>
+  </div>
+
+  <div class="chart">
+    <div class="ct">Workshop and trainer evaluation (average, out of 10; 15 submissions)</div>
+    <div class="bar"><div class="l">Overall AAKAR workshop</div><div class="t"><div class="f navy" style="width:80.7%">8.07</div></div></div>
+    <div class="bar"><div class="l">Trainer – Namrata Kedia</div><div class="t"><div class="f gold" style="width:84%">8.40</div></div></div>
+  </div>
+
+  <h3 style="margin-top:2mm">What students said they would do next</h3>
+  <table>
+    <tr><th style="width:28%">Area</th><th>Reported intentions</th></tr>
+    <tr><td>Communication &amp; confidence</td><td>Speak up more often, express ideas, step outside comfort zones</td></tr>
+    <tr><td>Leadership &amp; participation</td><td>Take part in college functions and activities, take the lead</td></tr>
+    <tr><td>Self-awareness &amp; discipline</td><td>Recognise weaknesses and work on them; manage time with consistency</td></tr>
+  </table>
+  <p class="note">The 47.6% figure is a relative change in a self-rating, not a measured improvement in speaking ability. Intentions are reported plans, not verified behaviour change.</p>
+</section>
+
+<!-- ============ PAGE 9 : CASE STUDY 01 – P2 ============ -->
+<section class="page">
+  <div class="hdr"><span><b>NAMRATA KEDIA</b> | TEACHER DEVELOPMENT &amp; TRAINING</span><span class="pn"></span></div>
+  <span class="tag">CASE STUDY 01 · STUDENT DEVELOPMENT (continued)</span>
+  <h2>Communication Skills &amp; Public Speaking Session</h2>
+  <p class="sub">Smt. Radhadevi Goenka College for Women, Akola · 12 student feedback submissions · rated on a 5-point scale</p>
+
+  <div class="chart">
+    <div class="ct">Session evaluation (average, out of 5)</div>
+    <div class="bar"><div class="l">Session engagement</div><div class="t"><div class="f" style="width:76.6%">3.83</div></div></div>
+    <div class="bar"><div class="l">Content usefulness</div><div class="t"><div class="f" style="width:80%">4.00</div></div></div>
+    <div class="bar"><div class="l">Confidence after session</div><div class="t"><div class="f" style="width:78.4%">3.92</div></div></div>
+  </div>
+
+  <div class="chart">
+    <div class="ct">Would you recommend this session? (12 submissions)</div>
+    <div class="stack">
+      <div style="width:33.3%;background:var(--navy)">33.3% Definitely yes</div>
+      <div style="width:50%;background:var(--teal)">50.0% Yes</div>
+      <div style="width:16.7%;background:#9aa6b5">16.7% Maybe</div>
+    </div>
+    <div class="leg"><b>83.3%</b> selected Yes or Definitely Yes (10 of 12).</div>
+  </div>
+
+  <h3>Learning areas covered</h3>
+  <p>Power of Words and Filler Words · Body Language and Posture · Voice Tone and Intonation · The 5-Point Confidence Check · 30-Second Self-Introduction · Activities and Games.</p>
+  <p>Students recognised the importance of body language, eye contact and facial expressions, identified filler words and voice modulation as areas to improve, and valued the practical, interactive delivery.</p>
+
+  <h3>Institutional feedback – one professor (n = 1)</h3>
+  <table>
+    <tr><th>Parameter</th><th>Response</th></tr>
+    <tr><td>Overall workshop quality</td><td>4 / 5</td></tr>
+    <tr><td>Trainer professionalism</td><td>4 / 5</td></tr>
+    <tr><td>Positive change observed in students</td><td>Yes – significant</td></tr>
+    <tr><td>Would recommend AAKAR to other institutions</td><td>Yes, definitely</td></tr>
+    <tr><td>Would host the AAKAR 3-day session</td><td>Maybe</td></tr>
+  </table>
+
+  <h3>Evaluation notes &amp; next step</h3>
+  <ul>
+    <li>Two student questionnaires with 27 submissions in total. They use different scales (1–5 and 1–10), so their averages are reported separately and never combined.</li>
+    <li>The confidence comparison rests on the 15 paired submissions of the AAKAR questionnaire.</li>
+    <li>Planned: a 30-day follow-up on actual public-speaking opportunities, participation in college activities and use of body language and voice techniques.</li>
+  </ul>
+</section>
+
+<!-- ============ PAGE 10 : CASE STUDY 02 (TEACHERS) – P1 ============ -->
+<section class="page">
+  <div class="hdr"><span><b>NAMRATA KEDIA</b> | TEACHER DEVELOPMENT &amp; TRAINING</span><span class="pn"></span></div>
+  <span class="tag">CASE STUDY 02 · TEACHER DEVELOPMENT</span>
+  <h2>Building Effective Classroom Practices</h2>
+  <p class="sub">Dnyandarpan English School, Akola · 19–28 November 2026 · 17 teachers (as reported) · 8 feedback responses</p>
+
+  <div class="grid g2" style="margin-bottom:2mm">
+    <div>
+      <h3 style="margin-top:0">Programme focus</h3>
+      <ul>
+        <li>Structured lesson planning</li>
+        <li>Understanding a child's mind and learning needs</li>
+        <li>Positive teacher–student communication</li>
+        <li>Classroom management and attention techniques</li>
+        <li>Playful, activity-based teaching</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Evaluation used</h3>
+      <table style="margin-top:0">
+        <tr><th>Method</th><th>Responses</th></tr>
+        <tr><td>Pre-training assessment</td><td>9</td></tr>
+        <tr><td>Post-training assessment</td><td>5</td></tr>
+        <tr><td>Participant feedback</td><td>8</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid g4" style="margin-bottom:3mm">
+    <div class="kpi"><b>4.38/5</b><span>overall workshop rating</span></div>
+    <div class="kpi"><b>4.00/5</b><span>content relevance</span></div>
+    <div class="kpi"><b>4.00/5</b><span>ease of participating in activities</span></div>
+    <div class="kpi"><b>8 of 8</b><span>felt more confident in positive communication</span></div>
+  </div>
+
+  <div class="chart">
+    <div class="ct">Trainer clarity rating (8 responses)</div>
+    <div class="stack">
+      <div style="width:62.5%;background:var(--navy)">62.5% Excellent (5)</div>
+      <div style="width:37.5%;background:var(--teal)">37.5% Very Good (3)</div>
+    </div>
+    <div class="leg"><b>100%</b> rated Excellent or Very Good. 0% rated Good or below.</div>
+  </div>
+
+  <div class="chart">
+    <div class="ct">Confidence in preparing structured lesson plans (self-reported, 8 responses)</div>
+    <div class="stack">
+      <div style="width:50%;background:var(--teal)">50% More confident (4)</div>
+      <div style="width:50%;background:var(--navy)">50% Much more confident (4)</div>
+    </div>
+    <div class="leg"><b>100%</b> reported increased confidence.</div>
+  </div>
+
+  <div class="chart">
+    <div class="ct">Most appreciated modules (share of 8 respondents; multiple choices allowed)</div>
+    <div class="bar"><div class="l">Positive Communication &amp; Classroom Management</div><div class="t"><div class="f" style="width:62.5%">5 of 8 · 62.5%</div></div></div>
+    <div class="bar"><div class="l">Playful Teaching Techniques</div><div class="t"><div class="f gold" style="width:50%">4 of 8 · 50%</div></div></div>
+    <div class="bar"><div class="l">Understanding a Child's Mind</div><div class="t"><div class="f navy" style="width:37.5%">3 of 8 · 37.5%</div></div></div>
+  </div>
+  <p class="note">Feedback was submitted by 8 of the 17 participating teachers. Ratings and confidence are self-reported.</p>
+</section>
+
+<!-- ============ PAGE 11 : CASE STUDY 02 – P2 ============ -->
+<section class="page">
+  <div class="hdr"><span><b>NAMRATA KEDIA</b> | TEACHER DEVELOPMENT &amp; TRAINING</span><span class="pn"></span></div>
+  <span class="tag">CASE STUDY 02 · TEACHER DEVELOPMENT (continued)</span>
+  <h2>Application Readiness &amp; Teacher Reflections</h2>
+  <p class="sub">Detailed feedback questionnaire · 7 responses</p>
+
+  <div class="chart">
+    <div class="ct">Teachers' readiness to apply learning (share of 7 respondents)</div>
+    <div class="bar"><div class="l">Very confident applying learning in next class</div><div class="t"><div class="f" style="width:85.7%">6 of 7 · 85.7%</div></div></div>
+    <div class="bar"><div class="l">Would definitely recommend the workshop</div><div class="t"><div class="f navy" style="width:85.7%">6 of 7 · 85.7%</div></div></div>
+    <div class="bar"><div class="l">Definitely likely to use playful activities</div><div class="t"><div class="f gold" style="width:71.4%">5 of 7 · 71.4%</div></div></div>
+    <div class="bar"><div class="l">Learned several new attention techniques</div><div class="t"><div class="f grey" style="width:57.1%">4 of 7 · 57.1%</div></div></div>
+    <div class="leg">The remaining respondents answered “Confident” (1 of 7) on application, and “Most likely” (2 of 7) on playful activities. Two of 7 were already familiar with most attention techniques.</div>
+  </div>
+
+  <h3>Themes from teachers' open responses</h3>
+  <table>
+    <tr><th style="width:30%">Theme</th><th>What teachers noted</th></tr>
+    <tr><td>Individual learners</td><td>Every child has different needs</td></tr>
+    <tr><td>Activity-based learning</td><td>Playway teaching and activities support learning</td></tr>
+    <tr><td>Lesson planning</td><td>Structured planning is useful</td></tr>
+    <tr><td>Positive communication</td><td>Respond rather than react</td></tr>
+    <tr><td>Classroom behaviour</td><td>Strategies for students who struggle with motivation</td></tr>
+  </table>
+
+  <h3>Participant voice (anonymous)</h3>
+  <div class="grid g2" style="gap:3mm">
+    <div class="quote"><p>“Every child is different; we should tackle each student differently.”</p><div class="meta">Teacher participant</div></div>
+    <div class="quote"><p>“A teacher should respond, not react.”</p><div class="meta">Teacher participant</div></div>
+    <div class="quote"><p>“I realised activity-based education is important for learning.”</p><div class="meta">Teacher participant</div></div>
+    <div class="quote"><p>“Don't use negative words.”</p><div class="meta">Teacher participant</div></div>
+  </div>
+
+  <h3>Facilitator's evaluation</h3>
+  <p>Feedback showed strong acceptance of the programme, especially for positive communication, classroom management and playful teaching. It also pointed to ways to strengthen future programmes: more practical demonstrations, structured follow-up and more consistent assessment.</p>
+
+  <h3>Planned 30-day follow-up</h3>
+  <ul>
+    <li>Classroom use of the new attention techniques and activity-based methods</li>
+    <li>Changes in lesson-planning practice and use of positive communication</li>
+    <li>Teacher observations of student participation</li>
+  </ul>
+  <p class="note">Pre- and post-assessment responses are reported as counts only. No knowledge-gain percentage is claimed, as comparable, answer-keyed questions are yet to be validated.</p>
+</section>
+
+<!-- ============ PAGE 12 : GALLERY STUDENTS ============ -->
+<section class="page">
+  <div class="hdr"><span><b>NAMRATA KEDIA</b> | TEACHER DEVELOPMENT &amp; TRAINING</span><span class="pn"></span></div>
+  <h2><span class="no">06</span>Photo Gallery – Student Sessions</h2><div class="rule" style="margin-bottom:3mm"></div>
+
+  <h3 style="margin-top:0">Smt. Radhadevi Goenka College for Women, Akola</h3>
+  <div class="photo" style="height:66mm"><span>Photo 1</span><img src="photos/photo1.jpg" alt="Radhadevi Goenka College session" onerror="this.style.display='none'"></div>
+  <div class="grid g3" style="margin-top:3mm">
+    <div class="photo" style="height:34mm"><span>Photo 6</span><img src="photos/photo6.jpg" alt="" onerror="this.style.display='none'"></div>
+    <div class="photo" style="height:34mm"><span>Photo 8</span><img src="photos/photo8.jpg" alt="" onerror="this.style.display='none'"></div>
+    <div class="photo" style="height:34mm"><span>Photo 7</span><img src="photos/photo7.jpg" alt="" onerror="this.style.display='none'"></div>
+  </div>
+
+  <h3>Smt. Laxmibai Radhakisan Toshniwal College of Commerce, Akola</h3>
+  <div class="photo" style="height:66mm"><span>Photo 4</span><img src="photos/photo4.jpg" alt="Toshniwal College session" onerror="this.style.display='none'"></div>
+  <div class="grid g2" style="margin-top:3mm">
+    <div class="photo" style="height:38mm"><span>Photo 10</span><img src="photos/photo10.jpg" alt="" onerror="this.style.display='none'"></div>
+    <div class="photo" style="height:38mm"><span>Photo 11</span><img src="photos/photo11.jpg" alt="" onerror="this.style.display='none'"></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 13 : GALLERY TEACHERS ============ -->
+<section class="page">
+  <div class="hdr"><span><b>NAMRATA KEDIA</b> | TEACHER DEVELOPMENT &amp; TRAINING</span><span class="pn"></span></div>
+  <h2><span class="no">07</span>Photo Gallery – Teacher Sessions</h2><div class="rule" style="margin-bottom:3mm"></div>
+
+  <h3 style="margin-top:0">Dnyandarpan English School</h3>
+  <div class="photo" style="height:60mm"><span>Photo 19</span><img src="photos/photo19.jpg" alt="Dnyandarpan English School session" onerror="this.style.display='none'"></div>
+  <div class="grid g3" style="margin-top:3mm">
+    <!-- Crop the child's image from Photo 20 before use -->
+    <div class="photo" style="height:32mm"><span>Photo 20</span><img src="photos/photo20.jpg" alt="" onerror="this.style.display='none'"></div>
+    <div class="photo" style="height:32mm"><span>Photo 21</span><img src="photos/photo21.jpg" alt="" onerror="this.style.display='none'"></div>
+    <div class="photo" style="height:32mm"><span>Photo 15</span><img src="photos/photo15.jpg" alt="" onerror="this.style.display='none'"></div>
+    <div class="photo" style="height:32mm"><span>Photo 16</span><img src="photos/photo16.jpg" alt="" onerror="this.style.display='none'"></div>
+    <div class="photo" style="height:32mm"><span>Photo 18</span><img src="photos/photo18.jpg" alt="" onerror="this.style.display='none'"></div>
+    <div class="photo" style="height:32mm"><span>Photo 3</span><img src="photos/photo3.jpg" alt="" onerror="this.style.display='none'"></div>
+  </div>
+
+  <h3>Kids Castle, Akola</h3>
+  <div class="photo" style="height:64mm"><span>Photo 12</span><img src="photos/photo12.jpg" alt="Kids Castle session" onerror="this.style.display='none'"></div>
+</section>
+
+<!-- ============ PAGE 14 : VOICES ============ -->
+<section class="page">
+  <div class="hdr"><span><b>NAMRATA KEDIA</b> | TEACHER DEVELOPMENT &amp; TRAINING</span><span class="pn"></span></div>
+  <h2><span class="no">08</span>Student Voice</h2><div class="rule" style="margin-bottom:2mm"></div>
+  <p class="sub">Selected responses from AAKAR 1.0 students, Smt. Radhadevi Goenka College for Women, Akola. Average across all 15 submissions: workshop 8.07/10, trainer 8.40/10. The scores below are the individual scores given by each student.</p>
+
+  <div class="grid g2" style="gap:3mm">
+    <div class="quote"><div class="stars">★★★★★</div>
+      <p>“Before AAKAR I was afraid of taking the first step and after AAKAR I felt ready to take it. AAKAR is a journey of self-discovery that helps you understand yourself, express yourself, and grow with confidence.”</p>
+      <div class="who">B.Com 1st Year</div><div class="meta">Workshop 9/10 · Trainer 10/10</div></div>
+    <div class="quote"><div class="stars">★★★★★</div>
+      <p>“Before AAKAR I was very insecure about myself and after AAKAR I gained a lot of confidence. I feel I can do anything if I try my best. If you do your best, you can achieve anything.”</p>
+      <div class="who">B.Com 1st Year</div><div class="meta">Workshop 10/10 · Trainer 10/10</div></div>
+    <div class="quote"><div class="stars">★★★★★</div>
+      <p>“Before AAKAR I was less confident and hesitant to express my thoughts. After AAKAR I feel more confident, positive and comfortable expressing myself. The activities helped me understand myself better and motivated me to improve every day.”</p>
+      <div class="who">B.Com 2nd Year</div><div class="meta">Workshop 10/10 · Trainer 10/10</div></div>
+    <div class="quote"><div class="stars">★★★★★</div>
+      <p>“I was feeling like this is my own future self. I want to be a motivational speaker and body language expert. I was very overwhelmed watching Namrata. I personally want to attend and grow from every session.”</p>
+      <div class="who">B.Com 1st Year</div><div class="meta">Engagement 5/5 · Would recommend: Definitely</div></div>
+    <div class="quote"><div class="stars">★★★★★</div>
+      <p>“Before AAKAR I was a bit tensed, not ready for the stage. I had errors in body language and tone. After AAKAR I gained confidence and started to work on my errors. AAKAR shapes you into a better AAKAR.”</p>
+      <div class="who">B.Com 1st Year</div><div class="meta">Workshop 9/10 · Trainer 10/10</div></div>
+    <div class="quote"><div class="stars">★★★★★</div>
+      <p>“Before AAKAR I had a fear of how to face public, how to speak up. After AAKAR the fear is gone — not fully, but I have the confidence to speak up for myself. AAKAR is a helping hand of motivation.”</p>
+      <div class="who">B.Com 1st Year</div><div class="meta">Workshop 10/10 · Trainer 9/10</div></div>
+  </div>
+
+  <h2 style="margin-top:7mm"><span class="no">09</span>Teacher Voice</h2><div class="rule" style="margin-bottom:2mm"></div>
+  <div class="grid g2" style="gap:3mm">
+    <div class="quote"><p>“Every child is different; we should tackle each student differently.”</p><div class="meta">Teacher, Dnyandarpan English School</div></div>
+    <div class="quote"><p>“A teacher should respond, not react.”</p><div class="meta">Teacher, Dnyandarpan English School</div></div>
+    <div class="quote"><p>“I realised activity-based education is important for learning.”</p><div class="meta">Teacher, Dnyandarpan English School</div></div>
+    <div class="quote"><p>“More activities and different ways to give homework.”</p><div class="meta">Teacher, Dnyandarpan English School</div></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 15 : VIDEOS + CONTACT ============ -->
+<section class="page">
+  <div class="hdr"><span><b>NAMRATA KEDIA</b> | TEACHER DEVELOPMENT &amp; TRAINING</span><span class="pn"></span></div>
+  <h2><span class="no">10</span>Session &amp; Testimonial Videos</h2><div class="rule"></div>
+
+  <div class="grid" style="grid-template-columns:1fr 52mm;align-items:center">
+    <div class="box center">
+      <div style="font-size:8.5pt;letter-spacing:.2em;color:var(--gold)">WATCH ALL VIDEOS</div>
+      <div style="font-size:15pt;font-weight:700;margin:2mm 0">@1percent_better_educator</div>
+      <a href="https://www.instagram.com/1percent_better_educator">instagram.com/1percent_better_educator</a>
+    </div>
+    <div>
+      <div class="photo" style="width:50mm;height:50mm">QR code
+        <img src="photos/qr.png" alt="QR code to Instagram profile" onerror="this.style.display='none'">
+      </div>
+      <p class="cap center" style="margin-bottom:0">Scan to open Instagram</p>
+    </div>
+  </div>
+
+  <h2 style="margin-top:8mm"><span class="no">11</span>Let's Work Together</h2><div class="rule"></div>
+  <div class="grid g2">
+    <div>
+      <h3 style="margin-top:0">Roles of Interest</h3>
+      <ul>
+        <li>Teacher Trainer / Teacher Development Facilitator</li>
+        <li>Training &amp; Development roles in education</li>
+        <li>Student and career development facilitator</li>
+        <li>Academic roles with a training component</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">What I Can Contribute</h3>
+      <ul>
+        <li>Practical, activity-based training for teachers</li>
+        <li>Student sessions on self-discovery and AI for careers</li>
+        <li>Clear evaluation and follow-up for every programme</li>
+        <li>Over 5 years of classroom and management experience</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box" style="margin:6mm 0;line-height:1.9">
+    <div style="font-size:14pt;font-weight:700;color:var(--gold);margin-bottom:2mm">Namrata Kedia</div>
+    <b>Email:</b> 1percentbettereducator@gmail.com<br>
+    <b>Phone:</b> 9022520611<br>
+    <b>LinkedIn:</b> linkedin.com/in/-namrata-kedia<br>
+    <b>Instagram:</b> <a href="https://www.instagram.com/1percent_better_educator">@1percent_better_educator</a><br>
+    <b>Location:</b> Akola, Maharashtra
+  </div>
+
+  <div class="center" style="margin-top:12mm">
+    <div style="font-size:22pt;font-weight:700;color:var(--navy)">Make 1% Better Everyone</div>
+    <p class="center" style="margin-top:3mm">Thank you for taking the time to view my portfolio.</p>
+  </div>
+</section>
+
+</body>
+</html>
