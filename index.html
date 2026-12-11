@@ -505,7 +505,7 @@ a.wl:hover{background:var(--teal)}
 
 <script>
 /* ====== SETTINGS ====== */
-var ENDPOINT = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+var ENDPOINT = ENDPOINT = 'https://api.web3forms.com/submit';
 var KEY = 'nk_portfolio_access';
 
 /* ====== IMAGE LOADER ====== */
@@ -600,6 +600,8 @@ function unlock(){
     data.append('interest', f.interest.value);
     data.append('source', params.get('src') || 'direct');
     data.append('website', '');
+   data.append('access_key', 'PASTE_YOUR_ACCESS_KEY');
+  data.append('subject', 'Someone viewed your portfolio');
     data.append('time', new Date().toLocaleString());
 
     btn.disabled = true; btn.textContent = 'Opening...';
