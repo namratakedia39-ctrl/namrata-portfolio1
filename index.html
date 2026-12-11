@@ -17,6 +17,7 @@ h3{font-size:18px;margin-bottom:6px}
 h4{font-size:15px;margin:8px 0 2px}
 .sub{color:var(--mute);margin-bottom:18px}
 .bar{width:60px;height:4px;background:var(--gold);border-radius:3px;margin:8px 0 18px}
+.note{font-size:12px;color:var(--mute);margin-top:14px;line-height:1.5}
 
 /* ===== GATE ===== */
 #gate{position:fixed;inset:0;z-index:999;background:linear-gradient(135deg,#0B2545,#13315c 60%,#13A89E);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
@@ -24,12 +25,12 @@ h4{font-size:15px;margin:8px 0 2px}
 #gate h1{font-size:24px}
 #gate p{color:var(--mute);margin:6px 0 16px;font-size:14px}
 #gate label{display:block;font-size:12px;font-weight:600;color:var(--navy);margin:10px 0 3px}
-#gate input,#gate select,#gate textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit}
-#gate input:focus,#gate select:focus,#gate textarea:focus{outline:2px solid var(--teal);border-color:var(--teal)}
+#gate input,#gate select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit}
+#gate input:focus,#gate select:focus{outline:2px solid var(--teal);border-color:var(--teal)}
 #gate button{margin-top:16px;width:100%;padding:12px;border:0;border-radius:8px;background:var(--navy);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
 #gate button:hover{background:var(--teal)}
 #gate .err{color:#b3261e;font-size:13px;margin-top:8px;min-height:16px}
-#gate .note{font-size:11px;color:var(--mute);margin-top:10px}
+#gate .gnote{font-size:11px;color:var(--mute);margin-top:10px}
 .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
 body.locked #main{display:none}
 body:not(.locked) #gate{display:none}
@@ -56,7 +57,9 @@ ul.tick li:before{content:"✓";position:absolute;left:0;color:var(--teal);font-
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{background:var(--navy);color:#fff;font-weight:600}
-.ph-hold{background:#fff8e1;border:1px dashed #d9b84a;color:#7a5d00;padding:10px;border-radius:8px;font-size:13px}
+.item{margin-bottom:12px;font-size:14px}
+.item b{color:var(--navy)}
+.item span{color:var(--mute);font-size:12.5px}
 
 /* cover */
 .cover{background:linear-gradient(160deg,#0B2545 0%,#13315c 55%,#0f6f6a 100%);color:#fff;padding:0}
@@ -67,12 +70,12 @@ th{background:var(--navy);color:#fff;font-weight:600}
 .cover .stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:14px;text-align:center}
 .cover .stat b{display:block;font-size:28px;color:#f1d97a}
 .cover .stat span{font-size:12px;color:#dbe6f0}
-.avatar{width:150px;height:150px;border-radius:50%;border:4px solid var(--gold);object-fit:cover;background:var(--teal);display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:800;color:#fff;overflow:hidden}
+.avatar{width:150px;height:150px;border-radius:50%;border:4px solid var(--gold);background:var(--teal);display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:800;color:#fff;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover}
 .chips span{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:20px;font-size:12px;margin:3px 4px 0 0}
 
 /* steps */
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px}
 .step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;position:relative}
 .step:before{counter-increment:s;content:counter(s);position:absolute;top:-10px;left:12px;background:var(--gold);color:#fff;font-weight:800;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px}
 .step h4{margin-top:8px}
@@ -102,20 +105,19 @@ a.wl:hover{background:var(--teal)}
 .btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none;color:#fff;background:var(--navy)}
 .btn.ig{background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)}
 .btn.in{background:#0a66c2}
+.btn.gd{background:var(--gold)}
 
 /* gallery */
-.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .ph{border-radius:10px;overflow:hidden;background:#e8edf2;aspect-ratio:4/3}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph.missing{display:none}
 
 /* pricing */
 .price{font-size:40px;font-weight:800;color:var(--navy)}
-.price small{font-size:14px;color:var(--mute);font-weight:500}
 .extra{background:#fff8e1;border:1px solid #ecd37a;border-radius:12px;padding:16px;margin-top:16px}
-
-.qr{width:150px;height:150px;border:1px solid var(--line);border-radius:10px;padding:6px;background:#fff}
-.cert{width:100%;border:1px solid var(--line);border-radius:10px}
+.qrbox{width:160px;height:160px;margin:auto;border:1px solid var(--line);border-radius:10px;padding:6px;background:#fff}
+.qrbox img{width:100%;height:100%;object-fit:contain}
 
 @media(max-width:700px){
  .page{padding:14px 14px 40px;min-height:auto;width:100%}
@@ -124,6 +126,7 @@ a.wl:hover{background:var(--teal)}
  .cover h1{font-size:34px}
  .vwrap{max-width:260px;margin:auto}
  .gal{grid-template-columns:1fr 1fr}
+ .ft{position:static;margin-top:20px}
 }
 @page{size:A4;margin:0}
 @media print{
@@ -166,7 +169,7 @@ a.wl:hover{background:var(--teal)}
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
       <button type="submit" id="gateBtn">View Portfolio</button>
       <div class="err" id="gateErr"></div>
-      <div class="note">Your details are shared only with Namrata Kedia.</div>
+      <div class="gnote">Your details are shared only with Namrata Kedia.</div>
     </form>
   </div>
 </div>
@@ -181,13 +184,14 @@ a.wl:hover{background:var(--teal)}
    <h1 style="margin-top:20px">Namrata Kedia</h1>
    <div class="role">Educator | Learning and Development Facilitator</div>
    <p style="margin-top:14px;max-width:520px;color:#dbe6f0">Practical, classroom-ready training for teachers and career-clarity sessions for students, with follow-up that makes the learning stick.</p>
+   <p style="margin-top:10px;color:#f1d97a;font-weight:600">Founder, “1% Better Educator” &nbsp;|&nbsp; Mission: Make 1% Better Everyone</p>
    <div class="chips" style="margin-top:14px"><span>Teacher Development</span><span>Student Development</span><span>AI in Education</span><span>NEP Classrooms</span></div>
   </div>
   <div>
    <div class="stats">
-    <div class="stat"><b>5+</b><span>Years of experience</span></div>
-    <div class="stat"><b>9+</b><span>Sessions delivered</span></div>
-    <div class="stat"><b>400+</b><span>People trained</span></div>
+    <div class="stat"><b>5+</b><span>Years in education</span></div>
+    <div class="stat"><b>9+</b><span>Training sessions</span></div>
+    <div class="stat"><b>400+</b><span>People impacted</span></div>
     <div class="stat"><b>3 Months</b><span>Post-training support</span></div>
    </div>
    <p style="margin-top:18px;font-size:13px;color:#cfe0ee">📞 9022520611 &nbsp;|&nbsp; ✉ 1percentbettereducator@gmail.com</p>
@@ -199,7 +203,8 @@ a.wl:hover{background:var(--teal)}
 <section class="page">
  <div class="hd"><span>Namrata Kedia</span><span>Educator | Learning and Development Facilitator</span></div>
  <h2>Profile</h2><div class="bar"></div>
- <div class="grid g2">
+ <p style="font-size:15px">Educator with 5+ years in schools and colleges, running practical, activity-based development programmes for teachers and undergraduate students. Every session is followed by a participant feedback form, so results are shown as numbers with the sample size.</p>
+ <div class="grid g2" style="margin-top:18px">
   <div class="card tint">
    <span class="tag">WHAT I DO</span>
    <p>I run two programmes: a <b>Teacher Development Programme</b> with three months of classroom follow-up, and a <b>Student Development Session</b> for undergraduates on identity and career decisions.</p>
@@ -209,14 +214,18 @@ a.wl:hover{background:var(--teal)}
    <ul class="tick"><li>Practical, activity-based sessions</li><li>Measured with feedback and assessments</li><li>Support continues after training</li></ul>
   </div>
  </div>
+ <h3 style="margin-top:26px">Specialisations</h3>
+ <div class="grid g2" style="margin-top:10px">
+  <div class="card"><ul class="tick"><li>Teacher &amp; student development workshops</li><li>Positive communication</li><li>Classroom management</li></ul></div>
+  <div class="card"><ul class="tick"><li>Playful, activity-based teaching</li><li>Confidence building (UG students)</li></ul></div>
+ </div>
  <h3 style="margin-top:26px">Institutions Served</h3>
  <div class="grid g3" style="margin-top:10px">
   <div class="card"><span class="tag">COLLEGE</span><h4>Smt. L.R. Toshniwal College of Commerce</h4><p class="lbl">Akola</p></div>
   <div class="card"><span class="tag">COLLEGE</span><h4>Smt. Radhadevi Goenka College for Women</h4><p class="lbl">Akola</p></div>
   <div class="card"><span class="tag gold">SCHOOL</span><h4>Dnyandarpan English School</h4><p class="lbl">Akola</p></div>
  </div>
- <div class="ph-hold" style="margin-top:20px">[PASTE any extra profile line, mission statement or background from your old portfolio here]</div>
- <div class="ft"><span>namratakedia portfolio</span><span>2 / 16</span></div>
+ <div class="ft"><span>Namrata Kedia | 1% Better Educator</span><span>2 / 16</span></div>
 </section>
 
 <!-- ================= 3 TEACHER PROGRAMME ================= -->
@@ -237,7 +246,7 @@ a.wl:hover{background:var(--teal)}
   <div class="card navy"><div class="big" style="color:#f1d97a">15–20</div><div class="lbl" style="color:#dbe6f0">Teachers per session</div></div>
   <div class="card navy"><div class="big" style="color:#f1d97a">3 Mo</div><div class="lbl" style="color:#dbe6f0">Follow-up audits after the workshop</div></div>
  </div>
- <div class="ft"><span>namratakedia portfolio</span><span>3 / 16</span></div>
+ <div class="ft"><span>Namrata Kedia | 1% Better Educator</span><span>3 / 16</span></div>
 </section>
 
 <!-- ================= 4 IMPLEMENTATION MODEL ================= -->
@@ -261,7 +270,7 @@ a.wl:hover{background:var(--teal)}
   <tr><td>Classroom audits and reports</td><td>What is happening in the classroom</td></tr>
   <tr><td>Monthly implementation report</td><td>Principal or Coordinator updates</td></tr>
  </table>
- <div class="ft"><span>namratakedia portfolio</span><span>4 / 16</span></div>
+ <div class="ft"><span>Namrata Kedia | 1% Better Educator</span><span>4 / 16</span></div>
 </section>
 
 <!-- ================= 5 AAKAR ================= -->
@@ -280,72 +289,101 @@ a.wl:hover{background:var(--teal)}
   <div class="card tint"><span class="tag">STEP 3</span><h4>Think with AI</h4><p class="lbl">Use AI as a thinking partner for a career decision.</p></div>
  </div>
  <div class="card" style="margin-top:20px">
+  <span class="tag">DELIVERED</span>
+  <h4>AAKAR 1.0 – Design Your Real Self</h4>
+  <p class="lbl">Smt. Radhadevi Goenka College for Women, Akola · 29 Aug – 1 Sep 2026 · 15 students gave feedback. Results on the next page.</p>
+ </div>
+ <div class="card" style="margin-top:14px">
   <span class="tag gold">ON DEMAND</span>
   <h4>Consulting</h4>
   <p class="lbl">Individual or group consulting is available on request at separate charges.</p>
  </div>
- <div class="ph-hold" style="margin-top:16px">[PASTE any AAKAR 1.0 details from your old portfolio, such as duration or outcomes]</div>
- <div class="ft"><span>namratakedia portfolio</span><span>5 / 16</span></div>
+ <div class="ft"><span>Namrata Kedia | 1% Better Educator</span><span>5 / 16</span></div>
 </section>
 
 <!-- ================= 6 CASE STUDY 1 ================= -->
 <section class="page">
  <div class="hd"><span>Namrata Kedia</span><span>Case Study 1: Students</span></div>
  <span class="tag">CASE STUDY 1</span>
- <h2>Smt. Radhadevi Goenka College for Women</h2><div class="bar"></div>
- <p class="sub">Student confidence before and after the session (n = 15)</p>
+ <h2>AAKAR 1.0 – Design Your Real Self</h2>
+ <p style="color:var(--navy);font-weight:600">Smt. Radhadevi Goenka College for Women, Akola</p><div class="bar"></div>
+ <p class="sub">Student confidence before and after the session · n = 15 · scale 1–10 · 29 Aug – 1 Sep 2026</p>
  <div class="grid g3">
-  <div class="card tint"><div class="big">+2.60</div><div class="lbl">Points gained</div></div>
-  <div class="card tint"><div class="big">+47.6%</div><div class="lbl">Improvement in confidence</div></div>
-  <div class="card tint"><div class="big">8.40</div><div class="lbl">Trainer rating (out of 10)</div></div>
+  <div class="card tint"><div class="big">+2.60</div><div class="lbl">Points gained in confidence</div></div>
+  <div class="card tint"><div class="big">+47.6%</div><div class="lbl">Relative rise (self-reported)</div></div>
+  <div class="card tint"><div class="big">66.7%</div><div class="lbl">Confidence increased · 0 decreased</div></div>
  </div>
  <div class="bars card" style="margin-top:20px">
-  <div class="brow"><div class="t"><span>Before the session</span><b>5.47 / 10</b></div><div class="track"><div class="fill f1" style="width:54.7%">5.47</div></div></div>
-  <div class="brow"><div class="t"><span>After the session</span><b>8.07 / 10</b></div><div class="track"><div class="fill f2" style="width:80.7%">8.07</div></div></div>
+  <div class="brow"><div class="t"><span>Confidence before the session</span><b>5.47 / 10</b></div><div class="track"><div class="fill f1" style="width:54.7%">5.47</div></div></div>
+  <div class="brow"><div class="t"><span>Confidence after the session</span><b>8.07 / 10</b></div><div class="track"><div class="fill f2" style="width:80.7%">8.07</div></div></div>
  </div>
- <div class="ft"><span>namratakedia portfolio</span><span>6 / 16</span></div>
+ <div class="grid g2" style="margin-top:14px">
+  <div class="card navy"><div class="big" style="color:#f1d97a">8.07</div><div class="lbl" style="color:#dbe6f0">Workshop rating (out of 10)</div></div>
+  <div class="card navy"><div class="big" style="color:#f1d97a">8.40</div><div class="lbl" style="color:#dbe6f0">Trainer rating (out of 10)</div></div>
+ </div>
+ <p class="note">Confidence is self-reported. +47.6% is the relative change in the average rating. Source: participant Google Form.</p>
+ <div class="ft"><span>Namrata Kedia | 1% Better Educator</span><span>6 / 16</span></div>
 </section>
 
 <!-- ================= 7 CASE STUDY 1 (cont) ================= -->
 <section class="page">
  <div class="hd"><span>Namrata Kedia</span><span>Case Study 1: Students</span></div>
- <h2>Communication Session</h2><div class="bar"></div>
+ <h2>Communication Session</h2>
+ <p style="color:var(--navy);font-weight:600">Smt. Radhadevi Goenka College for Women, Akola</p><div class="bar"></div>
+ <p class="sub">Student feedback · n = 12 · scale 1–5</p>
  <div class="grid g2">
-  <div class="card tint"><div class="big">83.3%</div><div class="lbl">Would recommend the session (n = 12)</div></div>
-  <div class="card tint"><div class="big">12</div><div class="lbl">Students who gave feedback</div></div>
+  <div class="card tint"><div class="big">83.3%</div><div class="lbl">Would recommend the session</div></div>
+  <div class="card tint"><div class="big">3.92/5</div><div class="lbl">Confidence after the session</div></div>
+  <div class="card tint"><div class="big">4.00/5</div><div class="lbl">Usefulness</div></div>
+  <div class="card tint"><div class="big">3.83/5</div><div class="lbl">Engagement</div></div>
  </div>
  <h3 style="margin-top:26px">Faculty Feedback</h3>
- <div class="ph-hold" style="margin-top:8px">[PASTE the professor's feedback quote and name/designation from your old portfolio here]</div>
- <div class="ft"><span>namratakedia portfolio</span><span>7 / 16</span></div>
+ <p class="sub" style="margin-bottom:10px">One professor (n = 1), reported separately from student data.</p>
+ <div class="grid g3">
+  <div class="card"><div class="big">4/5</div><div class="lbl">Workshop</div></div>
+  <div class="card"><div class="big">4/5</div><div class="lbl">Professionalism</div></div>
+  <div class="card"><div style="font-size:20px;font-weight:800;color:var(--teal)">“Yes, Definitely”</div><div class="lbl">Would recommend</div></div>
+ </div>
+ <div class="ft"><span>Namrata Kedia | 1% Better Educator</span><span>7 / 16</span></div>
 </section>
 
 <!-- ================= 8 CASE STUDY 2 ================= -->
 <section class="page">
  <div class="hd"><span>Namrata Kedia</span><span>Case Study 2: Teachers</span></div>
  <span class="tag gold">CASE STUDY 2</span>
- <h2>Dnyandarpan English School, Akola</h2><div class="bar"></div>
- <p class="sub">Teacher Development Programme</p>
+ <h2>Teacher AAKAR 1.0 – Design Your Real Teaching Self</h2>
+ <p style="color:var(--navy);font-weight:600">Dnyandarpan English School, Akola</p><div class="bar"></div>
+ <p class="sub">Two sessions: 19 and 28 November 2026 · 17 teachers · feedback from 8 · scale 1–5</p>
  <div class="grid g3">
-  <div class="card tint"><div class="big">4.38</div><div class="lbl">Average rating (out of 5)</div></div>
-  <div class="card tint"><div class="big">8 / 17</div><div class="lbl">Teachers responded to feedback</div></div>
-  <div class="card tint"><div class="big">2</div><div class="lbl">Sessions: 19 &amp; 28 November</div></div>
+  <div class="card tint"><div class="big">4.38/5</div><div class="lbl">Overall rating</div></div>
+  <div class="card tint"><div class="big">8 / 17</div><div class="lbl">Teachers responded to the feedback form</div></div>
+  <div class="card tint"><div class="big">8 / 8</div><div class="lbl">Rated the trainer Excellent or Very Good</div></div>
  </div>
- <div class="ph-hold" style="margin-top:20px">[PASTE any further Dnyandarpan numbers or teacher comments from your old portfolio]</div>
- <div class="ft"><span>namratakedia portfolio</span><span>8 / 16</span></div>
+ <div class="grid g2" style="margin-top:14px">
+  <div class="card tint"><div class="big">8 / 8</div><div class="lbl">Confident in positive communication</div></div>
+  <div class="card tint"><div class="big">8 / 8</div><div class="lbl">More or much more confident in lesson planning</div></div>
+ </div>
+ <p class="note">Feedback comes from the 8 teachers who responded out of 17 who attended. Source: participant Google Form.</p>
+ <div class="ft"><span>Namrata Kedia | 1% Better Educator</span><span>8 / 16</span></div>
 </section>
 
-<!-- ================= 9 CASE STUDY 2 (cont) ================= -->
+<!-- ================= 9 ALL SESSIONS ================= -->
 <section class="page">
- <div class="hd"><span>Namrata Kedia</span><span>Case Study 2: Teachers</span></div>
- <h2>Session Timeline &amp; Follow-up</h2><div class="bar"></div>
+ <div class="hd"><span>Namrata Kedia</span><span>Sessions Delivered</span></div>
+ <h2>Sessions Delivered</h2><div class="bar"></div>
  <table>
-  <tr><th>When</th><th>What</th></tr>
-  <tr><td>19 November 2026</td><td>Teacher session 1</td></tr>
-  <tr><td>28 November 2026</td><td>Teacher session 2</td></tr>
-  <tr><td>Following 3 months</td><td>Surprise audits, audit reports and implementation reporting [UPDATE status]</td></tr>
+  <tr><th>Session</th><th>Institution</th><th>Details</th></tr>
+  <tr><td><b>AAKAR 1.0 – Design Your Real Self</b></td><td>Smt. Radhadevi Goenka College for Women, Akola</td><td>29 Aug – 1 Sep 2026 · 15 students gave feedback</td></tr>
+  <tr><td><b>Communication Session</b></td><td>Smt. Radhadevi Goenka College for Women, Akola</td><td>12 students gave feedback</td></tr>
+  <tr><td><b>Career Counselling Session</b></td><td>Smt. L.R. Toshniwal College of Commerce, Akola</td><td>Undergraduate students</td></tr>
+  <tr><td><b>Teacher AAKAR 1.0 – Design Your Real Teaching Self</b></td><td>Dnyandarpan English School, Akola</td><td>19 &amp; 28 Nov 2026 · 17 teachers</td></tr>
+  <tr><td><b>Teacher Session – Playful Learning</b></td><td>Kids Castle, Akola</td><td>Teachers</td></tr>
  </table>
- <div class="card" style="margin-top:20px"><span class="tag">INSTITUTIONAL FEEDBACK</span><p>Ms. Anita Kulkarni, Administrative Officer, shares her feedback in the video on page 12.</p></div>
- <div class="ft"><span>namratakedia portfolio</span><span>9 / 16</span></div>
+ <div class="card tint" style="margin-top:22px">
+  <span class="tag gold">INSTITUTIONAL FEEDBACK</span>
+  <p>Ms. Anita Kulkarni, Administrative Officer, Dnyandarpan English School, shares her feedback in the video on the Video Feedback page.</p>
+ </div>
+ <div class="ft"><span>Namrata Kedia | 1% Better Educator</span><span>9 / 16</span></div>
 </section>
 
 <!-- ================= 10 CREDENTIALS ================= -->
@@ -354,11 +392,26 @@ a.wl:hover{background:var(--teal)}
  <h2>Credentials</h2><div class="bar"></div>
  <div class="grid g2">
   <div>
-   <div class="ph-hold">[PASTE qualifications, awards and certifications from your old portfolio here, one per line]</div>
+   <span class="tag">EDUCATION</span>
+   <div class="item"><b>M.Com – Computer Management</b><br>Sant Gadge Baba Amravati University<br><span>Completed 2026</span></div>
+   <div class="item"><b>B.Com</b><br>Sant Gadge Baba Amravati University<br><span>Topper of the Department in IT (final year)</span></div>
+   <div class="item"><b>Class XII – 90%</b><br>Smt. Radhadevi Goenka College for Women<br><span>Topper of the Department in Accounts</span></div>
+   <span class="tag" style="margin-top:10px">EXPERIENCE</span>
+   <div class="item"><b>Higher Classes Teacher (9th &amp; 10th)</b><br>Dnyanoday Education Forum<br><span>2026 – Present</span></div>
+   <div class="item"><b>eKIDZ Teacher</b><br>Narayana e-Techno School, Akola<br><span>2023 – 2026</span></div>
+   <div class="item"><b>Primary Teacher</b><br>Vidyanchal The School, Akot<br><span>2021 – 2023</span></div>
   </div>
-  <div class="ph"><img data-src="certificate" alt="Certificate" class="cert"></div>
+  <div>
+   <span class="tag gold">AWARDS</span>
+   <div class="item"><b>Most Hardworking Teacher Award 2025</b><br>Narayana e-Techno School, Akola</div>
+   <div class="item"><b>Kids’ Favourite Teacher Award 2022</b><br>Vidyanchal The School, Akot</div>
+   <span class="tag gold" style="margin-top:10px">CERTIFICATION &amp; APPRECIATION</span>
+   <div class="item"><b>Advanced Skills for the Practical Trainer</b><br>Velsoft · 7 Aug 2026<br><span>Minimum 80% score required</span></div>
+   <div class="item"><b>Certificates of Appreciation</b><br>Smt. Radhadevi Goenka College for Women<br><span>27 Sep 2026</span></div>
+   <div class="btns"><a class="btn gd" href="certificate.jpg.pdf" target="_blank" rel="noopener">View certificate (PDF)</a></div>
+  </div>
  </div>
- <div class="ft"><span>namratakedia portfolio</span><span>10 / 16</span></div>
+ <div class="ft"><span>Namrata Kedia | 1% Better Educator</span><span>10 / 16</span></div>
 </section>
 
 <!-- ================= 11 VOICES ================= -->
@@ -366,11 +419,15 @@ a.wl:hover{background:var(--teal)}
  <div class="hd"><span>Namrata Kedia</span><span>Voices</span></div>
  <h2>Student, Teacher &amp; Institutional Voice</h2><div class="bar"></div>
  <div class="grid g3">
-  <div class="card tint"><span class="tag">STUDENT VOICE</span><div class="big">83.3%</div><p class="lbl">of students recommend the communication session.</p><div class="ph-hold" style="margin-top:10px">[PASTE student quote]</div></div>
-  <div class="card tint"><span class="tag">TEACHER VOICE</span><div class="big">4.38/5</div><p class="lbl">average rating from Dnyandarpan teachers.</p><div class="ph-hold" style="margin-top:10px">[PASTE teacher quote]</div></div>
-  <div class="card tint"><span class="tag gold">INSTITUTIONAL VOICE</span><h4>Ms. Anita Kulkarni</h4><p class="lbl">Administrative Officer, Dnyandarpan English School. See her video on the next page.</p><div class="ph-hold" style="margin-top:10px">[PASTE her quote, once you share it]</div></div>
+  <div class="card tint"><span class="tag">STUDENT VOICE</span><div class="big">83.3%</div><p class="lbl">of 12 students would recommend the communication session.</p><p class="lbl" style="margin-top:8px">Confidence rose from 5.47 to 8.07 out of 10 in AAKAR 1.0 (n = 15).</p></div>
+  <div class="card tint"><span class="tag">TEACHER VOICE</span><div class="big">4.38/5</div><p class="lbl">overall rating from Dnyandarpan teachers (8 responded).</p><p class="lbl" style="margin-top:8px">All 8 rated the trainer Excellent or Very Good.</p></div>
+  <div class="card tint"><span class="tag gold">INSTITUTIONAL VOICE</span><h4>Ms. Anita Kulkarni</h4><p class="lbl">Administrative Officer, Dnyandarpan English School. Watch her feedback on the next page.</p></div>
  </div>
- <div class="ft"><span>namratakedia portfolio</span><span>11 / 16</span></div>
+ <div class="card" style="margin-top:20px">
+  <span class="tag">FACULTY VOICE</span>
+  <p>A professor at Smt. Radhadevi Goenka College rated the workshop 4/5 and professionalism 4/5, and answered <b>“Yes, Definitely”</b> when asked if they would recommend it (n = 1).</p>
+ </div>
+ <div class="ft"><span>Namrata Kedia | 1% Better Educator</span><span>11 / 16</span></div>
 </section>
 
 <!-- ================= 12 VIDEOS ================= -->
@@ -405,7 +462,7 @@ a.wl:hover{background:var(--teal)}
   <a class="btn in" href="https://www.linkedin.com/in/-namrata-kedia" target="_blank" rel="noopener">LinkedIn</a>
   <a class="btn ig" href="https://www.instagram.com/1percent_better_educator/" target="_blank" rel="noopener">Instagram @1percent_better_educator</a>
  </div>
- <div class="ft"><span>namratakedia portfolio</span><span>12 / 16</span></div>
+ <div class="ft"><span>Namrata Kedia | 1% Better Educator</span><span>12 / 16</span></div>
 </section>
 
 <!-- ================= 13 GALLERY 1 ================= -->
@@ -413,13 +470,17 @@ a.wl:hover{background:var(--teal)}
  <div class="hd"><span>Namrata Kedia</span><span>Gallery</span></div>
  <h2>Moments from the Sessions</h2><div class="bar"></div>
  <div class="gal">
-  <div class="ph"><img data-src="photo1" alt=""></div><div class="ph"><img data-src="photo2" alt=""></div>
-  <div class="ph"><img data-src="photo3" alt=""></div><div class="ph"><img data-src="photo4" alt=""></div>
-  <div class="ph"><img data-src="photo5" alt=""></div><div class="ph"><img data-src="photo6" alt=""></div>
-  <div class="ph"><img data-src="photo7" alt=""></div><div class="ph"><img data-src="photo8" alt=""></div>
-  <div class="ph"><img data-src="photo9" alt=""></div><div class="ph"><img data-src="photo10" alt=""></div>
+  <div class="ph"><img data-src="photo1" alt="Session photo"></div>
+  <div class="ph"><img data-src="photo3" alt="Session photo"></div>
+  <div class="ph"><img data-src="photo4" alt="Session photo"></div>
+  <div class="ph"><img data-src="photo6" alt="Session photo"></div>
+  <div class="ph"><img data-src="photo7" alt="Session photo"></div>
+  <div class="ph"><img data-src="photo8" alt="Session photo"></div>
+  <div class="ph"><img data-src="photo10" alt="Session photo"></div>
+  <div class="ph"><img data-src="photo11" alt="Session photo"></div>
+  <div class="ph"><img data-src="photo12" alt="Session photo"></div>
  </div>
- <div class="ft"><span>namratakedia portfolio</span><span>13 / 16</span></div>
+ <div class="ft"><span>Namrata Kedia | 1% Better Educator</span><span>13 / 16</span></div>
 </section>
 
 <!-- ================= 14 GALLERY 2 ================= -->
@@ -427,13 +488,13 @@ a.wl:hover{background:var(--teal)}
  <div class="hd"><span>Namrata Kedia</span><span>Gallery</span></div>
  <h2>More Moments</h2><div class="bar"></div>
  <div class="gal">
-  <div class="ph"><img data-src="photo11" alt=""></div><div class="ph"><img data-src="photo12" alt=""></div>
-  <div class="ph"><img data-src="photo13" alt=""></div><div class="ph"><img data-src="photo14" alt=""></div>
-  <div class="ph"><img data-src="photo15" alt=""></div><div class="ph"><img data-src="photo16" alt=""></div>
-  <div class="ph"><img data-src="photo17" alt=""></div><div class="ph"><img data-src="photo18" alt=""></div>
-  <div class="ph"><img data-src="photo19" alt=""></div><div class="ph"><img data-src="photo20" alt=""></div>
+  <div class="ph"><img data-src="photo15" alt="Session photo"></div>
+  <div class="ph"><img data-src="photo16" alt="Session photo"></div>
+  <div class="ph"><img data-src="photo18" alt="Session photo"></div>
+  <div class="ph"><img data-src="photo19" alt="Session photo"></div>
+  <div class="ph"><img data-src="photo21" alt="Session photo"></div>
  </div>
- <div class="ft"><span>namratakedia portfolio</span><span>14 / 16</span></div>
+ <div class="ft"><span>Namrata Kedia | 1% Better Educator</span><span>14 / 16</span></div>
 </section>
 
 <!-- ================= 15 PRICING ================= -->
@@ -472,7 +533,7 @@ a.wl:hover{background:var(--teal)}
   <h4>Consulting</h4>
   <p class="lbl">Available on request at separate charges.</p>
  </div>
- <div class="ft"><span>namratakedia portfolio</span><span>15 / 16</span></div>
+ <div class="ft"><span>Namrata Kedia | 1% Better Educator</span><span>15 / 16</span></div>
 </section>
 
 <!-- ================= 16 CONTACT ================= -->
@@ -494,26 +555,27 @@ a.wl:hover{background:var(--teal)}
    <p>IG <a style="color:#fff" href="https://www.instagram.com/1percent_better_educator/" target="_blank" rel="noopener">@1percent_better_educator</a></p>
   </div>
   <div style="text-align:center">
-   <div class="ph" style="width:160px;height:160px;margin:auto;aspect-ratio:1/1;background:#fff"><img class="qr" data-src="qr" alt="QR code"></div>
+   <div class="qrbox"><img data-src="qr" alt="QR code"></div>
    <p class="lbl">Scan to open this portfolio</p>
   </div>
  </div>
- <div class="ft"><span>namratakedia portfolio</span><span>16 / 16</span></div>
+ <div class="ft"><span>Namrata Kedia | 1% Better Educator</span><span>16 / 16</span></div>
 </section>
 
 </main>
 
 <script>
 /* ====== SETTINGS ====== */
-var ENDPOINT = ENDPOINT = 'https://api.web3forms.com/submit';
+var ENDPOINT = 'https://api.web3forms.com/submit';
 var KEY = 'nk_portfolio_access';
 
-/* ====== IMAGE LOADER ====== */
+/* ====== IMAGE LOADER (handles names like photo1.jpg.jpeg) ====== */
 function loadImg(img){
   var n = img.getAttribute('data-src');
   if(!n) return;
-  var exts = ['jpg','jpeg','png','JPG','PNG'], dirs = ['','photos/'], paths = [];
-  dirs.forEach(function(d){ exts.forEach(function(x){ paths.push(d + n + '.' + x); }); });
+  var sfx = ['.jpg.jpeg','.jpeg','.jpg','.png','.png.jpeg','.JPG','.JPEG','.PNG'];
+  var dirs = ['','photos/'], paths = [];
+  dirs.forEach(function(d){ sfx.forEach(function(x){ paths.push(d + n + x); }); });
   var i = 0;
   img.onerror = function(){
     i++;
@@ -554,9 +616,9 @@ function initVideos(){
   });
 }
 
-/* ====== PROFILE PHOTO (optional: profile.jpg) ====== */
+/* ====== PROFILE PHOTO (optional: upload profile.jpg) ====== */
 function initAvatar(){
-  var t = new Image(), tries = ['profile.jpg','profile.jpeg','profile.png','photos/profile.jpg','photos/profile.png'], i = 0;
+  var t = new Image(), tries = ['profile.jpg','profile.jpeg','profile.jpg.jpeg','profile.png','photos/profile.jpg'], i = 0;
   t.onload = function(){ var a = document.getElementById('avatar'); a.textContent = ''; var im = document.createElement('img'); im.src = t.src; a.appendChild(im); };
   t.onerror = function(){ i++; if(i < tries.length) t.src = tries[i]; };
   t.src = tries[0];
@@ -599,9 +661,9 @@ function unlock(){
     data.append('email', email);
     data.append('interest', f.interest.value);
     data.append('source', params.get('src') || 'direct');
-    data.append('website', '');
-   data.append('access_key', '8f981884-3b2a-4e51-ba24-32137adc9da5');
-  data.append('subject', 'Someone viewed your portfolio');
+    data.append('access_key', '8f981884-3b2a-4e51-ba24-32137adc9da5');
+    data.append('subject', 'Someone viewed your portfolio');
+    data.append('from_name', 'Portfolio Viewer');
     data.append('time', new Date().toLocaleString());
 
     btn.disabled = true; btn.textContent = 'Opening...';
@@ -610,7 +672,6 @@ function unlock(){
       unlock();
     };
 
-    if(ENDPOINT.indexOf('PASTE_') === 0){ done(); return; }
     var finished = false;
     var go = function(){ if(!finished){ finished = true; done(); } };
     setTimeout(go, 4000);
