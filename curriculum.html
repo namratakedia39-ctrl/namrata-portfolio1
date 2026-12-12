@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Curriculum | First Horizon by The Dnyanoday, Akola</title>
+<meta name="description" content="An NEP 2020-aligned, play-based and competency-based curriculum for the Foundational Stage, with six value-led themes a year at First Horizon, Akola.">
+<link rel="icon" href="logo.png">
+<link rel="canonical" href="https://namratakedia39-ctrl.github.io/FirstHorizon/curriculum.html">
+<link rel="stylesheet" href="style.css">
+<style>
+.fh-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.fh-sec{padding:72px 0}
+.fh-alt{background:#F6F8FC}
+.fh-eyebrow{color:#F2A21E;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.75rem;margin:0 0 10px}
+.fh-h2{color:#13284F;font-size:2rem;line-height:1.2;margin:0 0 10px;font-weight:700}
+.fh-lead{color:#4a5a78;font-size:1.05rem;line-height:1.6;max-width:620px;margin:0 0 36px}
+.fh-center{text-align:center}
+.fh-center .fh-lead{margin-left:auto;margin-right:auto}
+
+/* Hero */
+.fh-hero{background:#13284F;color:#fff;padding:64px 0 60px}
+.fh-crumbs{font-size:.82rem;color:#b8c4dc;margin:0 0 20px}
+.fh-crumbs a{color:#F2A21E;text-decoration:none}
+.fh-hero h1{color:#fff;font-size:2.6rem;line-height:1.15;margin:0 0 14px;max-width:700px;font-weight:700}
+.fh-hero p.fh-intro{color:#dbe3f2;font-size:1.1rem;line-height:1.6;max-width:600px;margin:0 0 26px}
+.fh-pills{display:flex;flex-wrap:wrap;gap:10px}
+.fh-pill{border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:30px;padding:7px 16px;font-size:.85rem}
+
+/* Numbers strip */
+.fh-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(19,40,79,.12);margin-top:-36px;position:relative;overflow:hidden}
+.fh-stat{padding:26px 18px;text-align:center;border-right:1px solid #e8ecf3}
+.fh-stat:last-child{border-right:0}
+.fh-stat b{display:block;color:#13284F;font-size:2rem;line-height:1.1}
+.fh-stat span{color:#5b6a86;font-size:.85rem}
+
+/* Theme tiles */
+.fh-themes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fh-theme{background:#fff;border:1px solid #e3e8f0;border-radius:14px;padding:24px 22px;position:relative;transition:transform .2s,box-shadow .2s}
+.fh-theme:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(19,40,79,.1)}
+.fh-theme .n{font-size:2.2rem;font-weight:700;color:#F2A21E;line-height:1;margin-bottom:12px;display:block}
+.fh-theme h3{color:#13284F;font-size:1.08rem;line-height:1.3;margin:0 0 10px}
+.fh-theme .v{color:#5b6a86;font-size:.88rem;border-top:1px solid #eef1f6;padding-top:10px;display:block}
+.fh-theme .v b{color:#13284F}
+
+/* Skills */
+.fh-skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fh-skill{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #e3e8f0;border-radius:12px;padding:16px 18px}
+.fh-badge{flex:0 0 auto;width:52px;height:52px;border-radius:12px;background:#13284F;color:#fff;font-weight:700;font-size:.78rem;letter-spacing:.04em;display:flex;align-items:center;justify-content:center}
+.fh-skill b{display:block;color:#13284F;font-size:.95rem;line-height:1.25}
+.fh-skill span{color:#5b6a86;font-size:.82rem}
+
+/* Beyond cards */
+.fh-three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.fh-card{background:#fff;border:1px solid #e3e8f0;border-radius:14px;padding:26px 24px}
+.fh-card .bar{width:36px;height:4px;background:#F2A21E;border-radius:2px;margin-bottom:16px}
+.fh-card h3{color:#13284F;font-size:1.15rem;margin:0 0 8px}
+.fh-card p{color:#4a5a78;font-size:.93rem;line-height:1.55;margin:0}
+.fh-more{margin-top:16px;border-top:1px solid #eef1f6;padding-top:12px}
+.fh-more summary{cursor:pointer;color:#13284F;font-weight:700;font-size:.88rem;list-style:none}
+.fh-more summary::-webkit-details-marker{display:none}
+.fh-more summary:after{content:" +";color:#F2A21E}
+.fh-more[open] summary:after{content:" \2212"}
+.fh-more ul{margin:12px 0 0;padding-left:18px;color:#4a5a78;font-size:.88rem;line-height:1.6}
+.fh-more li{margin-bottom:4px}
+
+/* Ladder */
+.fh-ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.fh-rung{padding:0 22px 0 0;position:relative}
+.fh-rung .dot{width:38px;height:38px;border-radius:50%;background:#F2A21E;color:#13284F;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:14px;position:relative;z-index:1}
+.fh-rung:not(:last-child):before{content:"";position:absolute;top:19px;left:38px;right:0;height:2px;background:#d6dcea}
+.fh-rung small{color:#F2A21E;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.72rem}
+.fh-rung h3{color:#13284F;font-size:1.05rem;margin:4px 0 6px}
+.fh-rung p{color:#4a5a78;font-size:.9rem;line-height:1.5;margin:0}
+.fh-foot{color:#5b6a86;font-size:.88rem;margin:28px 0 0}
+
+/* CTA */
+.fh-cta{background:#13284F;color:#fff;text-align:center;padding:64px 20px}
+.fh-cta h2{color:#fff;font-size:1.9rem;margin:0 0 10px}
+.fh-cta p{color:#dbe3f2;max-width:520px;margin:0 auto 24px;line-height:1.6}
+.fh-btn{display:inline-block;background:#F2A21E;color:#13284F;font-weight:700;text-decoration:none;padding:13px 32px;border-radius:30px}
+.fh-btn.line{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);margin-left:10px}
+
+@media(max-width:900px){
+  .fh-themes,.fh-skills,.fh-three{grid-template-columns:repeat(2,1fr)}
+  .fh-stats{grid-template-columns:repeat(2,1fr)}
+  .fh-stat:nth-child(2){border-right:0}
+  .fh-stat:nth-child(-n+2){border-bottom:1px solid #e8ecf3}
+}
+@media(max-width:600px){
+  .fh-sec{padding:52px 0}
+  .fh-hero{padding:44px 0 56px}
+  .fh-hero h1{font-size:1.9rem}
+  .fh-h2{font-size:1.55rem}
+  .fh-themes,.fh-skills,.fh-three{grid-template-columns:1fr}
+  .fh-ladder{grid-template-columns:1fr;gap:26px}
+  .fh-rung{padding:0}
+  .fh-rung:not(:last-child):before{display:none}
+  .fh-btn.line{margin:12px 0 0}
+}
+</style>
+</head>
+
+<body data-page="programmes">
+
+<div id="site-header"></div>
+
+<main>
+
+<!-- HERO -->
+<section class="fh-hero">
+  <div class="fh-wrap">
+    <p class="fh-crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; <a href="programmes.html">Programmes</a> &nbsp;/&nbsp; Our Curriculum</p>
+    <p class="fh-eyebrow">Our Curriculum</p>
+    <h1>Learning that grows head, heart and hands</h1>
+    <p class="fh-intro">A joyful, activity-led curriculum for the Foundational Stage, built around our vision and mission.</p>
+    <div class="fh-pills">
+      <span class="fh-pill">NEP 2020-aligned</span>
+      <span class="fh-pill">Play-based</span>
+      <span class="fh-pill">Competency-based</span>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<div class="fh-wrap">
+  <div class="fh-stats">
+    <div class="fh-stat"><b>20</b><span>children per class</span></div>
+    <div class="fh-stat"><b>6</b><span>themes every year</span></div>
+    <div class="fh-stat"><b>2</b><span>term progress reports</span></div>
+    <div class="fh-stat"><b>Monthly</b><span>parents' meetings</span></div>
+  </div>
+</div>
+
+<!-- THEMES -->
+<section class="fh-sec">
+  <div class="fh-wrap">
+    <p class="fh-eyebrow">The Year</p>
+    <h2 class="fh-h2">Six themes. Six core values.</h2>
+    <p class="fh-lead">Each theme lasts two months and teaches one value alongside practical life skills.</p>
+    <div class="fh-themes">
+      <div class="fh-theme"><span class="n">01</span><h3>All About Me and My Family</h3><span class="v">Core value: <b>Honesty</b></span></div>
+      <div class="fh-theme"><span class="n">02</span><h3>My Healthy Body and Yummy Food</h3><span class="v">Core value: <b>Self-care</b></span></div>
+      <div class="fh-theme"><span class="n">03</span><h3>Nature, Plants and Animals</h3><span class="v">Core value: <b>Care for the environment</b></span></div>
+      <div class="fh-theme"><span class="n">04</span><h3>My Community and Helpers</h3><span class="v">Core value: <b>Kindness and respect</b></span></div>
+      <div class="fh-theme"><span class="n">05</span><h3>Our Culture, Festivals and Heritage</h3><span class="v">Core value: <b>Gratitude and belonging</b></span></div>
+      <div class="fh-theme"><span class="n">06</span><h3>My Big Wide World</h3><span class="v">Core value: <b>Courage and curiosity</b></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="fh-sec fh-alt">
+  <div class="fh-wrap">
+    <p class="fh-eyebrow">Every Theme</p>
+    <h2 class="fh-h2">Balanced development</h2>
+    <p class="fh-lead">Each theme includes activities from all six areas.</p>
+    <div class="fh-skills">
+      <div class="fh-skill"><div class="fh-badge">FMS</div><div><b>Fine Motor Skills</b><span>Cutting, threading, clay, pencil control</span></div></div>
+      <div class="fh-skill"><div class="fh-badge">GMS</div><div><b>Gross Motor Skills</b><span>Balance, ball games, yoga, dance</span></div></div>
+      <div class="fh-skill"><div class="fh-badge">SEL</div><div><b>Social Emotional Learning</b><span>Feelings, sharing, empathy, teamwork</span></div></div>
+      <div class="fh-skill"><div class="fh-badge">SMS</div><div><b>Sensory and Maths Skills</b><span>Sorting, patterns, shapes, counting</span></div></div>
+      <div class="fh-skill"><div class="fh-badge">PLS</div><div><b>Pre-Literacy Skills</b><span>Rhymes, sounds, stories, early writing</span></div></div>
+      <div class="fh-skill"><div class="fh-badge">ART</div><div><b>Creativity and Culture</b><span>Art, music, drama, festivals</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BEYOND -->
+<section class="fh-sec">
+  <div class="fh-wrap">
+    <p class="fh-eyebrow">Beyond Academics</p>
+    <h2 class="fh-h2">Skills for life</h2>
+    <p class="fh-lead">Character, independence and healthy habits grow alongside early learning.</p>
+    <div class="fh-three">
+      <div class="fh-card">
+        <div class="bar"></div>
+        <h3>Practical life skills</h3>
+        <p>One new everyday skill each week.</p>
+        <details class="fh-more"><summary>See what's included</summary>
+          <ul>
+            <li>Washing hands properly</li>
+            <li>Packing their own bag</li>
+            <li>Pouring and serving</li>
+            <li>Tidying up after play</li>
+            <li>Buttoning and zipping</li>
+            <li>Watering plants</li>
+          </ul>
+        </details>
+      </div>
+      <div class="fh-card">
+        <div class="bar"></div>
+        <h3>Honesty and kindness</h3>
+        <p>Values taught through stories and role-play.</p>
+        <details class="fh-more"><summary>See what's included</summary>
+          <ul>
+            <li>Stories with a gentle "What would you do?"</li>
+            <li>Role-play of everyday situations</li>
+            <li>Praise for telling the truth</li>
+            <li>Weekly Honesty or Kindness Star</li>
+          </ul>
+        </details>
+      </div>
+      <div class="fh-card">
+        <div class="bar"></div>
+        <h3>Healthy eating</h3>
+        <p>A year-long programme that makes vegetables enjoyable, never forced.</p>
+        <details class="fh-more"><summary>See what's included</summary>
+          <ul>
+            <li>Veggie of the Fortnight</li>
+            <li>Rainbow plate and taste days</li>
+            <li>Growing sprouts and plants</li>
+            <li>Supervised salad making</li>
+            <li>Monthly home-link note</li>
+            <li>Allergy details checked before every tasting</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIDENCE -->
+<section class="fh-sec fh-alt">
+  <div class="fh-wrap">
+    <p class="fh-eyebrow">Rising Stars and Shining Vista</p>
+    <h2 class="fh-h2">A gentle path to confidence</h2>
+    <p class="fh-lead">Older children grow from small groups to the stage, step by step.</p>
+    <div class="fh-ladder">
+      <div class="fh-rung"><div class="dot">1</div><small>Term 1</small><h3>Small group</h3><p>Circle-time sharing and puppet talk.</p></div>
+      <div class="fh-rung"><div class="dot">2</div><small>Term 2</small><h3>Whole class</h3><p>Show and tell, rhymes and role-play.</p></div>
+      <div class="fh-rung"><div class="dot">3</div><small>Term 3</small><h3>Audience</h3><p>Group performance and theme showcase.</p></div>
+    </div>
+    <p class="fh-foot">Every child moves at their own pace. Tiny Seed and Little Blossom enjoy a lighter version through action songs and circle time.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="fh-cta">
+  <h2>Come and see it in action</h2>
+  <p>Only 20 seats per class, first come, first served. Our team will call you within 24 hours.</p>
+  <a class="fh-btn" href="contact.html">Enquire Now</a><a class="fh-btn line" href="programmes.html">View Programmes</a>
+</section>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
